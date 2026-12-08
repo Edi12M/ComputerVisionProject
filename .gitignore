@@ -1,0 +1,33 @@
+# --- LaTeX build files (recreated on every compile) ---
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*-eps-converted-to.pdf
+report/sn-article.pdf
+
+# --- Datasets: never commit them (share download scripts instead) ---
+data/*
+!data/.gitkeep
+!data/README.md
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Office / OS files ---
+~$*
+*.xlsx
+Thumbs.db
+desktop.ini
