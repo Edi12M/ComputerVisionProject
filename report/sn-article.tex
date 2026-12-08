@@ -181,20 +181,25 @@
 %% Template rule: the Introduction has NO subheadings, so each member writes in their own block below.
 %% Write one sentence per line so Git can merge parallel edits.
 
-%% ===== Problem definition 
-%% Why stereo matching fails in low-texture and occluded regions;
-%% formal statement: rectified stereo pair -> disparity map + per-pixel confidence map.
-\par\TODO{Erald: problem definition -- why stereo matching fails in low-texture and occluded regions; formal statement (rectified pair $\rightarrow$ disparity map + per-pixel confidence).}
-
 %% ===== Motivation 
 %% Applications (robotics, autonomous driving, 3D reconstruction) and why a confidence map
 %% matters for the systems that use the depth estimate.
-\par\TODO{Xhoana: motivation -- applications and why a confidence map matters downstream.}
+{Stereo matching plays an important role in various computer vision applications, including robotics, 3D image reconstruction, and autonomous driving.
+However, conventional stereo matching methods still face challenges when processing complex real-world images, particularly in regions with low texture or insufficient visual features.
+Integrating confidence estimation with disparity maps allows the system to evaluate the reliability of its predictions. 
+This provides additional information about uncertain regions, enabling more informed decisions and improving the overall reliability and safety of applications such as autonomous driving.}
+
+%% ===== Problem definition 
+%% Why stereo matching fails in low-texture and occluded regions;
+%% formal statement: rectified stereo pair -> disparity map + per-pixel confidence map.
+\TODO{Erald: problem definition -- why stereo matching fails in low-texture and occluded regions; formal statement (rectified pair $\rightarrow$ disparity map + per-pixel confidence).}
+
+
 
 %% ===== Objectives, scope and expected contributions
 %% 3-4 objectives / expected contributions; scope of the project.
 %% Guideline: the Introduction ends with a short overview of what the paper contributes.
-\par\TODO{Albert: objectives, scope and expected contributions (3--4 points).}
+\TODO{Albert: objectives, scope and expected contributions (3--4 points).}
 
 
 \section{Results}\label{sec2}
