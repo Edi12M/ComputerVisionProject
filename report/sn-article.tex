@@ -160,8 +160,8 @@
 % \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
 
 %% ===== Keywords · Erald · reviewer Edvin · Sprint 1 · due Wed 9 Dec =====
-%% 4-6 terms (guideline). Proposal below - Erald to confirm or change.
-\keywords{\TODO{Erald: 4-6 keywords, Unique and must match the topic}}
+%% 4-6 terms (guideline).
+\keywords{Pixel-wise Confidence Estimation, Low-Texture Regions, Stereo Matching, Disparity Estimation, Occlusion Handling, Correspondence Ambiguity}
 
 %%\pacs[JEL Classification]{D8, H51}
 
@@ -181,25 +181,60 @@
 %% Template rule: the Introduction has NO subheadings, so each member writes in their own block below.
 %% Write one sentence per line so Git can merge parallel edits.
 
-%% ===== Motivation 
-%% Applications (robotics, autonomous driving, 3D reconstruction) and why a confidence map
-%% matters for the systems that use the depth estimate.
-{Stereo matching plays an important role in various computer vision applications, including robotics, 3D image reconstruction, and autonomous driving.
-However, conventional stereo matching methods still face challenges when processing complex real-world images, particularly in regions with low texture or insufficient visual features.
-Integrating confidence estimation with disparity maps allows the system to evaluate the reliability of its predictions. 
-This provides additional information about uncertain regions, enabling more informed decisions and improving the overall reliability and safety of applications such as autonomous driving.}
+%% ===== Opening: motivation (Xhoana) merged with problem definition (Erald)
+Stereo matching is an important technique in computer vision that estimates scene depth by using two images captured from different viewpoints and establishing their pixel correspondences~\cite{scharstein2002taxonomy}.
+It plays an important role in various applications, including robotics, 3D image reconstruction, and autonomous driving.
+Stereo matching algorithms are known to perform well in regions which have distinctive visual features.
+However, they still face challenges when processing complex real-world images, and they usually give unreliable disparity estimates in low-texture and occluded regions~\cite{scharstein2002taxonomy,mordohai2006stereo}.
 
-%% ===== Problem definition 
-%% Why stereo matching fails in low-texture and occluded regions;
-%% formal statement: rectified stereo pair -> disparity map + per-pixel confidence map.
-\TODO{Erald: problem definition -- why stereo matching fails in low-texture and occluded regions; formal statement (rectified pair $\rightarrow$ disparity map + per-pixel confidence).}
+%% ===== Why matching fails (Erald)
+Low-texture regions make it difficult for stereo matching algorithms to find the correct match, since multiple candidate pixels may have identical or nearly identical visual characteristics.
+In occluded regions, due to the difference in camera viewpoints, some points are visible in one image but hidden in the other, so the algorithm cannot establish valid pixel correspondences directly.
+These circumstances usually result in incorrect disparity estimates, especially at depth discontinuities and near object boundaries.
+
+%% ===== Why confidence matters (Erald + Xhoana)
+Furthermore, a disparity map cannot by itself indicate the reliability of its individual estimates.
+Without confidence information, wrong disparity values can be treated as reliable measurements, which negatively affects subsequent computer vision tasks such as autonomous navigation and 3D reconstruction.
+Integrating confidence estimation with disparity maps allows the system to evaluate the reliability of its predictions.
+This provides additional information about uncertain regions, enabling more informed decisions and improving the overall reliability and safety of applications such as autonomous driving.
+
+%% ===== Proposed approach and formal problem statement (Erald)
+In this project, we propose exploring a confidence-aware approach to stereo matching that outputs a disparity map and a per-pixel confidence map, in order to improve the reliability of stereo-based depth estimation and to identify unreliable disparity estimates.
+Formally, given a pair of rectified stereo images $I_L$ and $I_R$, the approach is described by a mapping function $F$ that produces both a disparity map and a corresponding confidence map:
+\begin{equation}
+F(I_L, I_R) = (D, C),\label{eq:mapping}
+\end{equation}
+where $I_L$ and $I_R$ are the left and right rectified stereo images, $D \in \mathbb{R}^{H \times W}$ is the estimated disparity map, $C \in [0,1]^{H \times W}$ is the per-pixel confidence map, and $H$ and $W$ are the image height and width.
+For a corresponding pixel in both rectified images, disparity is defined as
+\begin{equation}
+d(x,y) = x_L - x_R,\label{eq:disparity}
+\end{equation}
+where $x_L$ and $x_R$ are the horizontal coordinates of that pixel in the left and right image.
+The confidence value $C(x,y)$ represents the estimated reliability of the disparity at pixel $(x,y)$, where values closer to 1 indicate higher confidence and values closer to 0 indicate lower confidence~\cite{hu2012quantitative}.
+An occluded pixel has no corresponding pixel in the other image, so its confidence should be low.
+The proposed system should distinguish reliable disparity estimates from ambiguous or unreliable ones, with particular attention to low-texture and occluded regions.
 
 
 
-%% ===== Objectives, scope and expected contributions
+%% ===== Objectives, scope and expected contributions (Albert)
 %% 3-4 objectives / expected contributions; scope of the project.
 %% Guideline: the Introduction ends with a short overview of what the paper contributes.
-\TODO{Albert: objectives, scope and expected contributions (3--4 points).}
+The project has four objectives.
+The first is to improve disparity estimation in low-texture regions, where reliable matches are difficult to establish~\cite{zhang2021matchability}.
+The second is to integrate confidence estimation into stereo matching~\cite{liu2025integrating}.
+The third is to identify unreliable low-texture regions and occluded regions~\cite{zhang2021matchability,liu2024goat}.
+The fourth is to evaluate both the accuracy and the reliability of the resulting disparity estimates.
+
+The scope of the project is stereo two-view image processing, with a focus on low-texture and occluded regions.
+It includes confidence and uncertainty estimation~\cite{poggi2022confidence,lee2024stereoconfidence,zhang2020adaptive} and evaluation on standard benchmarks.
+
+The expected contributions of this work are:
+\begin{itemize}
+\item more reliable disparity maps;
+\item confidence-based identification of disparity errors~\cite{poggi2022confidence};
+\item improved handling of challenging regions;
+\item the use of confidence to improve the disparity estimates~\cite{zhong2017detecting}.
+\end{itemize}
 
 
 \section{Results}\label{sec2}
@@ -480,9 +515,7 @@ To reference line numbers in an algorithm, consider the label declared for the l
 
 Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
 
-Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
-
-All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
+For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
 
 \section{Examples for theorem like environments}\label{sec10}
 
